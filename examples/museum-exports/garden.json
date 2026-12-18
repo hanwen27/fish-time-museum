@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "world": "garden",
+  "moments": [
+    {
+      "id": "bloom-7",
+      "at": "2026-12-15T09:00:00+08:00",
+      "status": "happened",
+      "kind": "milestone",
+      "title": "角落的花",
+      "summary": "角落里那株小花终于开了。"
+    },
+    {
+      "id": "mint-8",
+      "at": "2026-12-16T18:12:00+08:00",
+      "status": "happened",
+      "kind": "growth",
+      "title": "第二片叶子",
+      "summary": "窗边的薄荷又长出了一片叶子。"
+    }
+  ]
+}

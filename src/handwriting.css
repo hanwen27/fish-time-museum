@@ -1,0 +1,54 @@
+/* The stationery and the entry use ink. Navigation, provenance and conversation records stay in print. */
+.ftm-museum .ftm-typeface {
+  max-width:100%; padding:7px 9px;
+  font:14px/1.65 system-ui,'Microsoft YaHei',sans-serif;
+  background:#fffaf0a6; border:1px solid #ad9776aa; border-radius:9px; cursor:pointer;
+}
+.ftm-museum .ftm-typeface:hover { background:#fffaf0 }
+.ftm-museum[data-typeface=hand] {
+  --ftm-pen:'FTM Ink','KaiTi','STKaiti','Kaiti SC','LXGW WenKai','Noto Serif SC','Microsoft YaHei',serif;
+}
+.ftm-museum[data-typeface=hand] :is(.ftm-title,.ftm-heading,.ftm-line,.ftm-sign),
+.ftm-museum[data-typeface=hand] .fm-art-root :is(
+  .fm-art-title,.fm-art-photo-title,.fm-art-photo-caption,.fm-art-salutation,
+  .fm-art-letter-body,.fm-art-signature,.fm-art-ticket-caption,.fm-art-chat-empty,
+  .fm-art-tag-text,.fm-art-collage-caption,.fm-art-illustration-caption
+) {
+  font-family:var(--ftm-pen);font-style:normal;font-weight:400;font-synthesis:none;
+}
+.ftm-museum[data-typeface=hand] .ftm-title {
+  font-size:28px; line-height:1.35; letter-spacing:.04em; -webkit-text-stroke:.45px;
+}
+.ftm-museum[data-typeface=hand] .ftm-heading {
+  font-size:clamp(26px,2.8cqw,32px); line-height:1.38; letter-spacing:.022em;
+  text-wrap:balance; -webkit-text-stroke:.32px;
+}
+.ftm-museum[data-typeface=hand] .ftm-line {
+  --ftm-ruling:35px;
+  font-size:clamp(19px,1.72cqw,20px); line-height:var(--ftm-ruling); letter-spacing:.012em;
+  line-break:strict; overflow-wrap:anywhere; text-wrap:pretty;
+}
+.ftm-museum[data-typeface=hand] .ftm-spread .ftm-line {
+  background:linear-gradient(transparent calc(100% - 1px),#d8c9b391 0) 0 0/100% var(--ftm-ruling);
+}
+.ftm-museum[data-typeface=hand] .ftm-sign {
+  font-size:24px; line-height:1.45; margin-top:14px;
+  transform:rotate(-2deg); transform-origin:right center; letter-spacing:.045em;
+}
+.ftm-museum[data-typeface=hand] .ftm-gallery .ftm-line {color:#f5efdd}
+.ftm-museum[data-typeface=hand] .fm-art-root :is(.fm-art-title,.fm-art-photo-title) {
+  -webkit-text-stroke:.18px; letter-spacing:.035em;
+}
+.ftm-museum[data-typeface=hand] .fm-art-root .fm-art-photo-title {font-size:clamp(13px,5.2cqi,18px)}
+.ftm-museum[data-typeface=hand] .fm-art-root .fm-art-letter-body {font-size:clamp(13px,4.55cqi,16px)}
+.ftm-museum[data-typeface=hand] .fm-art-root .fm-art-signature {font-size:clamp(13px,4.5cqi,16px)}
+.ftm-museum[data-typeface=hand] .fm-art-root :is(.fm-art-photo-caption,.fm-art-salutation,
+ .fm-art-illustration-caption,.fm-art-tag-text,.fm-art-collage-caption,.fm-art-ticket-caption) {
+  font-size:clamp(11px,3.85cqi,13px);
+}
+@container ftm (max-width:620px) {
+  .ftm-museum .ftm-actions .ftm-typeface {padding:6px}
+  .ftm-museum[data-typeface=hand] .ftm-title {font-size:25px}
+  .ftm-museum[data-typeface=hand] .ftm-line {--ftm-ruling:33px;font-size:18px}
+  .ftm-museum[data-typeface=hand] .ftm-sign {font-size:22px}
+}

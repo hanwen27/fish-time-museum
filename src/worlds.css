@@ -1,0 +1,18 @@
+.ftm-worlds,.ftm-world-info,.ftm-world-card,.ftm-world-grid,.ftm-world-other,.ftm-pick-source>span{min-width:0;overflow-wrap:anywhere}
+.ftm-worlds{grid-column:1/-1;padding:12px 14px;border:1px solid #dfd0b7;border-radius:12px;background:#fffaf1}
+.ftm-worlds summary{cursor:pointer;line-height:1.65;color:var(--jade);font-weight:600}
+.ftm-world-grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));margin-block:10px}
+.ftm-world-card{display:flex;flex-direction:column;border:1px solid #e4d5c0;border-radius:10px;padding:10px 12px;background:#fffcf7}
+.ftm-world-card:has(input:checked){border-color:#7a9a8c;background:#f2f6ef}
+.ftm-world-card .ftm-option{display:flex;gap:7px;align-items:baseline;margin:0;line-height:1.65}
+.ftm-world-card .ftm-option:last-child{margin-top:auto;border-top:1px dashed #d5d4be;padding-top:7px;font-size:14px;color:var(--jade)}
+.ftm-world-card .ftm-hint,.ftm-world-only .ftm-hint{font-size:13px;line-height:1.65;margin:5px 0 8px}
+.ftm-world-card .ftm-check{flex:none}
+.ftm-world-other{margin:8px 0 10px}
+.ftm-world-other summary{font-size:14px;font-weight:500}
+.ftm-museum .ftm-world-other textarea.ftm-field{display:block;width:100%;max-width:100%;min-height:9em;height:auto;resize:vertical;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;box-sizing:border-box}
+.ftm-world-only{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ftm-world-only .ftm-hint{flex:1 1 220px}
+.ftm-worlds .ftm-btn,.ftm-world-only .ftm-btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.ftm-worlds summary:focus-visible,.ftm-world-only button:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.ftm-recall-picks .ftm-pick-source,.ftm-world-card .ftm-option>span{min-width:0;overflow-wrap:anywhere}

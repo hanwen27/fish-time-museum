@@ -1,0 +1,212 @@
+/* Every selector belongs to the artwork, never to the surrounding book or hall. */
+.fm-art-root {
+  all: initial;
+  --fm-art-ink: #493e36;
+  --fm-art-paper: #fff9ec;
+  --fm-art-teal: #508f91;
+  --fm-art-coral: #bd725d;
+  --fm-art-gold: #ddba73;
+  --fm-art-soft: #dadcb9;
+  --fm-art-wash: #e7e5d0;
+  --fm-art-accent: #8b603b;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 220px;
+  aspect-ratio: 340 / 275;
+  min-height: 250px;
+  max-height: 350px;
+  overflow: hidden;
+  border: 1px solid #b29b7759;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 10% 5%, #fffaf1a8, transparent 60%),
+    radial-gradient(#92734d1c .6px, transparent .9px) 0 0 / 5px 5px, #eee4d1;
+  color: var(--fm-art-ink);
+  font: 12px/1.5 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  vertical-align: middle;
+  cursor: inherit;
+}
+.fm-art-root.fm-art-accent-rose {
+  --fm-art-accent: #945b56; --fm-art-soft: #e5bcb0; --fm-art-wash: #eddbd0;
+  --fm-art-teal: #729596; --fm-art-coral: #bf746f; --fm-art-gold: #d5b078;
+}
+.fm-art-root.fm-art-accent-sage {
+  --fm-art-accent: #526b57; --fm-art-soft: #c3d1b3; --fm-art-wash: #dde5d8;
+  --fm-art-teal: #5e9290; --fm-art-coral: #c1886e; --fm-art-gold: #c8b67c;
+}
+.fm-art-root.fm-art-accent-dusk {
+  --fm-art-accent: #68647f; --fm-art-soft: #c7c7db; --fm-art-wash: #dcdde7;
+  --fm-art-teal: #778ca2; --fm-art-coral: #bf8c89; --fm-art-gold: #d9be87;
+}
+.fm-art-root *, .fm-art-root *::before, .fm-art-root *::after { box-sizing: border-box; }
+.fm-art-root span {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.fm-art-root svg { display: block; width: 100%; height: 100%; margin: 0; overflow: hidden; }
+.fm-art-root .fm-art-stage { position: absolute; inset: 15px 15px 34px; }
+.fm-art-root .fm-art-footer {
+  position: absolute; inset: auto 13px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  padding-top: 6px; border-top: 1px solid #a88d653d;
+  color: #826e58; font: 9px/1.3 Georgia, 'Microsoft YaHei', serif;
+  letter-spacing: 1px;
+}
+.fm-art-root .fm-art-edition, .fm-art-root .fm-art-date {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fm-art-root .fm-art-date { flex-shrink: 0; letter-spacing: .5px; }
+.fm-art-root .fm-art-title, .fm-art-root .fm-art-photo-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; font: 600 17px/1.45 'Noto Serif SC', 'SimSun', serif;
+  font-size: clamp(14px, 5cqi, 18px); letter-spacing: 1px;
+}
+.fm-art-root .fm-art-eyebrow {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--fm-art-accent); font: 8px/1.5 Georgia, 'Microsoft YaHei', serif; letter-spacing: 1.2px;
+}
+.fm-art-root .fm-art-tape {
+  position: absolute; z-index: 3; width: 72px; height: 21px; opacity: .8;
+  box-shadow: 0 1px 1px #644c2910;
+  clip-path: polygon(2% 0, 98% 2%, 95% 18%, 100% 37%, 96% 57%, 99% 79%, 96% 100%, 1% 96%, 4% 78%, 0 61%, 3% 40%, 0 20%);
+}
+.fm-art-root .fm-art-tape-sage { background: repeating-linear-gradient(90deg, #c0c798c9 0 5px, #dce0b8d9 5px 10px); }
+.fm-art-root .fm-art-tape-rose { background: repeating-linear-gradient(135deg, #c7917a9c 0 2px, #e9c7aba8 2px 8px); }
+.fm-art-root .fm-art-tape-gold { background: radial-gradient(#a6804d70 1px, transparent 1px) 0 0 / 6px 6px, #dfc58fa6; }
+.fm-art-root .fm-art-stamp {
+  position: absolute; width: 54px; height: 62px; padding: 4px;
+  border: 1px dashed var(--fm-art-accent); outline: 3px solid #fff9eb;
+  background: var(--fm-art-soft); box-shadow: 1px 3px 4px #573a2818;
+}
+.fm-art-root .fm-art-stamp-drawing { height: 39px; }
+.fm-art-root .fm-art-stamp-word { text-align: center; font: 8px/1.2 'SimSun', serif; letter-spacing: 1px; }
+/* 01 / Original photograph, never filtered or stretched. */
+.fm-art-root .fm-art-polaroid {
+  position: absolute; inset: 4px 10% 29px 8%; padding: 9px 9px 5px;
+  background: #fffdf6; box-shadow: 0 5px 12px #654b3929, 0 0 0 1px #e0d6c5;
+  transform: rotate(-3deg); display: flex; flex-direction: column;
+}
+.fm-art-root .fm-art-photo-window { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--fm-art-wash); }
+.fm-art-root .fm-art-original { position: absolute; inset: 0; }
+.fm-art-root .fm-art-photo-title {
+  flex-shrink: 0; padding-top: 7px; text-align: center; font-size: 13px; font-size: clamp(11px, 4cqi, 15px);
+  -webkit-line-clamp: 1; line-height: 1.5;
+}
+.fm-art-root .fm-art-polaroid .fm-art-tape { left: 36%; top: -9px; transform: rotate(8deg); }
+.fm-art-root .fm-art-photo-caption {
+  position: absolute; inset: auto 5% 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  text-align: center; font: 11px/1.8 'Noto Serif SC', 'SimSun', serif; color: var(--fm-art-accent);
+}
+/* 02 / Lined letter, a postal keepsake rather than a second photo frame. */
+.fm-art-root .fm-art-letter-sheet {
+  position: absolute; inset: 1px 7px 4px; padding: 16px 16px 12px;
+  background: linear-gradient(90deg, transparent 22px, #c88b7433 22px 23px, transparent 23px), #fff9e9;
+  border: 1px solid #d8c9ad; box-shadow: 2px 4px 0 #d8c9b65c, 0 6px 10px #79543317;
+  transform: rotate(-1.5deg);
+}
+.fm-art-root .fm-art-letter-sheet .fm-art-eyebrow { padding-right: 40px; }
+.fm-art-root .fm-art-letter-sheet .fm-art-title { margin: 6px 35px 5px 0; font-size: 15px; font-size: clamp(13px, 4.5cqi, 16px); }
+.fm-art-root .fm-art-salutation { margin: 4px 0 3px; font: 11px/1.5 'KaiTi', 'STKaiti', 'SimSun', serif; color: var(--fm-art-accent); }
+.fm-art-root .fm-art-letter-body {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  max-height: 72px; padding-left: 10px;
+  background: repeating-linear-gradient(transparent 0 23px, #bba58050 23px 24px);
+  font: 13px/24px 'KaiTi', 'STKaiti', 'SimSun', serif;
+}
+.fm-art-root .fm-art-signature { margin: 7px 6px 0 0; text-align: right; font: italic 12px/1.5 'KaiTi', 'SimSun', serif; color: var(--fm-art-accent); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-art-root .fm-art-letter-stamp { top: 6px; right: 0; transform: rotate(9deg); }
+.fm-art-root .fm-art-letter-sheet .fm-art-tape { top: -8px; left: 16%; width: 52px; transform: rotate(-5deg); }
+.fm-art-root .fm-art-postmark { position: absolute; bottom: 4px; left: 15px; color: #956c516b; font: 8px/1.2 Georgia, serif; letter-spacing: 1px; transform: rotate(-4deg); }
+/* 03 / Die-cut rail ticket with a genuinely separate perforated stub. */
+.fm-art-root .fm-art-ticket-card {
+  position: absolute; inset: 16px 0 15px; display: grid; grid-template-columns: minmax(0, 1fr) 24%;
+  background: #fcf4df; border: 1px solid #ba9d72; border-radius: 9px;
+  box-shadow: 0 5px 9px #694a2720; transform: rotate(-2deg);
+}
+.fm-art-root .fm-art-ticket-main { position: relative; padding: 11px 12px 9px; overflow: hidden; }
+.fm-art-root .fm-art-ticket-main .fm-art-title { margin-top: 4px; -webkit-line-clamp: 1; font-size: 16px; }
+.fm-art-root .fm-art-ticket-scene { position: absolute; inset: 61px 12px 40px; border-top: 1px solid #c1ac864d; border-bottom: 1px solid #c1ac864d; overflow: hidden; }
+.fm-art-root .fm-art-ticket-scene .fm-art-drawing { object-fit: cover; }
+.fm-art-root .fm-art-ticket-caption { position: absolute; inset: auto 12px 10px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 10px/1.4 'SimSun', serif; }
+.fm-art-root .fm-art-ticket-stub { position: relative; padding: 11px 5px; border-left: 1px dashed #ac906a; text-align: center; background: #eadcc055; }
+.fm-art-root .fm-art-ticket-stub::before, .fm-art-root .fm-art-ticket-stub::after { content: ''; position: absolute; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: #eee4d1; border: 1px solid #ba9d7270; }
+.fm-art-root .fm-art-ticket-stub::before { top: -6px; }
+.fm-art-root .fm-art-ticket-stub::after { bottom: -6px; }
+.fm-art-root .fm-art-ticket-symbol { color: var(--fm-art-accent); font: 25px/1 Georgia, serif; }
+.fm-art-root .fm-art-ticket-admit { margin-top: 8px; font: 12px/1.8 'SimSun', serif; }
+.fm-art-root .fm-art-ticket-seat { font-size: 9px; color: var(--fm-art-accent); letter-spacing: 2px; }
+.fm-art-root .fm-art-ticket-number { margin: 9px 0 6px; font: 10px/1.4 Georgia, serif; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-art-root .fm-art-barcode { height: 19px; margin: 0 3px; opacity: .65; background: repeating-linear-gradient(90deg, #594833 0 1px, transparent 1px 3px, #594833 3px 5px, transparent 5px 6px, #594833 6px 7px, transparent 7px 10px); }
+.fm-art-root .fm-art-ticket-forever { margin-top: 6px; font-size: 8px; letter-spacing: 1px; }
+.fm-art-root.fm-art-ticket .fm-art-stage > .fm-art-tape { top: 7px; left: 12%; transform: rotate(5deg); }
+/* 04 / Three real snippets at most; no invented user/pet dialogue. */
+.fm-art-root .fm-art-chat-sheet { position: absolute; inset: 2px 5px 1px; padding: 12px 14px; background: #fff9ed; border: 1px solid #d4c5aa; box-shadow: 3px 4px 0 #c9c0ac55; transform: rotate(1deg); }
+.fm-art-root .fm-art-chat-sheet .fm-art-title { margin: 4px 0 8px; -webkit-line-clamp: 1; font-size: 16px; }
+.fm-art-root .fm-art-thread { display: flex; flex-direction: column; gap: 5px; padding-right: 28px; }
+.fm-art-root .fm-art-bubble { width: fit-content; max-width: 92%; padding: 5px 9px; border: 1px solid #d2c6ae; border-radius: 9px 9px 9px 2px; background: #f2ecde; }
+.fm-art-root .fm-art-bubble-pet { align-self: flex-end; background: var(--fm-art-soft); border-color: #64795b30; border-radius: 9px 9px 2px 9px; }
+.fm-art-root .fm-art-speaker { font-size: 8px; line-height: 1.2; color: var(--fm-art-accent); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-art-root .fm-art-bubble-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 11px; line-height: 1.45; }
+.fm-art-root .fm-art-thread:has(.fm-art-bubble:nth-child(3)) .fm-art-bubble-text { -webkit-line-clamp: 1; }
+.fm-art-root .fm-art-chat-stamp { right: -2px; bottom: 0; transform: rotate(-9deg); width: 44px; height: 53px; }
+.fm-art-root .fm-art-chat-stamp .fm-art-stamp-drawing { height: 30px; }
+.fm-art-root .fm-art-chat-sheet .fm-art-tape { top: -9px; right: 13%; transform: rotate(4deg); width: 56px; }
+.fm-art-root .fm-art-chat-empty { padding: 17px 7px 9px; font: 13px/1.9 'KaiTi', 'SimSun', serif; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fm-art-root .fm-art-chat-empty-note { padding-left: 7px; color: var(--fm-art-accent); font-size: 10px; }
+/* 05 / Unequal paper fragments, an illustrated cutout and a luggage-tag quote. */
+.fm-art-root .fm-art-collage-picture { position: absolute; inset: 4px 26% 30px 0; padding: 5px; border: 1px solid #e2d5be; background: #fffbed; box-shadow: 0 4px 9px #66462925; transform: rotate(-5deg); overflow: visible; }
+.fm-art-root .fm-art-collage-picture .fm-art-drawing { clip-path: polygon(0 2%, 97% 0, 100% 97%, 1% 100%); }
+.fm-art-root .fm-art-collage-picture .fm-art-tape { top: -7px; left: 18%; width: 58px; transform: rotate(-7deg); }
+.fm-art-root .fm-art-collage-note { position: absolute; right: 0; top: 23px; width: 46%; padding: 14px 11px 17px; background: #fff5db; box-shadow: -2px 4px 8px #61442c26; transform: rotate(5deg); border-top: 3px solid var(--fm-art-soft); }
+.fm-art-root .fm-art-collage-note .fm-art-eyebrow { font-size: 7px; letter-spacing: .5px; }
+.fm-art-root .fm-art-collage-note .fm-art-title { margin: 6px 0; font-size: 14px; -webkit-line-clamp: 3; }
+.fm-art-root .fm-art-collage-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--fm-art-accent); font: 10px/1.7 'KaiTi', 'SimSun', serif; }
+.fm-art-root .fm-art-collage-tag { position: absolute; left: 6%; bottom: 16px; width: 76%; min-height: 37px; padding: 9px 11px 9px 23px; background: #dccaab; border: 1px solid #b39c7b88; box-shadow: 0 3px 6px #634a3520; transform: rotate(-3deg); clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%); }
+.fm-art-root .fm-art-tag-hole { position: absolute; left: 9px; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: #f6edda; border: 1px solid #9a8059; }
+.fm-art-root .fm-art-tag-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 11px/1.5 'KaiTi', 'SimSun', serif; }
+.fm-art-root .fm-art-collage-number { position: absolute; bottom: -3px; right: 3%; font: 8px/1.3 Georgia, 'SimSun', serif; letter-spacing: 1px; color: var(--fm-art-accent); }
+/* 06 / Full original gouache plate with its own quiet caption band. */
+.fm-art-root .fm-art-illustration-panel { position: absolute; inset: 0 0 47px; overflow: hidden; border: 1px solid #b39d795c; border-radius: 48% 48% 3px 3px / 24% 24% 3px 3px; background: var(--fm-art-wash); }
+.fm-art-root .fm-art-illustration-kicker { position: absolute; left: 15%; right: 15%; top: 12px; text-align: center; color: var(--fm-art-accent); font: 9px/1.5 'SimSun', serif; letter-spacing: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-art-root .fm-art-illustration-legend { position: absolute; inset: auto 5px 0; text-align: center; }
+.fm-art-root .fm-art-illustration-legend .fm-art-title { -webkit-line-clamp: 1; font-size: 16px; }
+.fm-art-root .fm-art-illustration-caption { margin-top: 3px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; color: var(--fm-art-accent); font: 11px/1.6 'KaiTi', 'SimSun', serif; }
+@container (max-width: 265px) {
+  .fm-art-root .fm-art-stage { inset: 14px 10px 33px; }
+  .fm-art-root .fm-art-eyebrow { font-size: 7px; letter-spacing: .5px; }
+  .fm-art-root .fm-art-footer { font-size: 8px; letter-spacing: .4px; }
+  .fm-art-root .fm-art-letter-sheet { padding: 14px 10px 10px; }
+  .fm-art-root .fm-art-letter-body { font-size: 12px; -webkit-line-clamp: 3; }
+  .fm-art-root .fm-art-letter-stamp { width: 43px; height: 53px; right: -3px; }
+  .fm-art-root .fm-art-letter-stamp .fm-art-stamp-drawing { height: 30px; }
+  .fm-art-root .fm-art-letter-sheet .fm-art-title { margin-right: 23px; -webkit-line-clamp: 1; }
+  .fm-art-root .fm-art-chat-sheet { padding: 12px 9px; }
+  .fm-art-root .fm-art-thread { padding-right: 16px; }
+  .fm-art-root .fm-art-chat-sheet .fm-art-title { font-size: 14px; }
+  .fm-art-root .fm-art-ticket-main { padding-left: 8px; padding-right: 8px; }
+  .fm-art-root .fm-art-ticket-main .fm-art-eyebrow { font-size: 6px; }
+  .fm-art-root .fm-art-ticket-main .fm-art-title { font-size: 14px; }
+  .fm-art-root .fm-art-ticket-admit { font-size: 10px; }
+  .fm-art-root .fm-art-ticket-number { font-size: 8px; }
+  .fm-art-root .fm-art-collage-note { padding: 10px 8px 12px; }
+  .fm-art-root .fm-art-collage-note .fm-art-title { font-size: 12px; }
+  .fm-art-root .fm-art-collage-caption { -webkit-line-clamp: 2; }
+}
+@media (forced-colors: active) {
+  .fm-art-root { border: 1px solid CanvasText; }
+  .fm-art-root .fm-art-title, .fm-art-root .fm-art-photo-title, .fm-art-root .fm-art-bubble-text { color: CanvasText; }
+}

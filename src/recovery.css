@@ -1,0 +1,83 @@
+/* A first visit opens at the invitation, before the search index. */
+.ftm-museum.ftm-first-visit .ftm-rail,.ftm-first-visit .ftm-actions>button:disabled,.ftm-first-visit .ftm-typeface{display:none}
+.ftm-first-visit .ftm-layout{display:block}
+.ftm-museum.ftm-first-visit .ftm-empty{
+  padding:clamp(26px,5cqi,60px) clamp(12px,4cqi,48px) 23px;
+  background:radial-gradient(ellipse at center top,#fffefa,#fcf5e7 80%);border:1px solid #ceb995;
+  box-shadow:inset 0 0 0 5px #fff9ed,inset 0 0 0 6px #e4d4b8,0 5px 16px #6843220b;
+}
+.ftm-first-visit .ftm-first-photos{
+  width:min(76cqi,420px);aspect-ratio:2.65;margin:4px auto 16px;position:relative;
+}
+.ftm-first-photos .ftm-first-picture{
+  display:block;position:absolute;width:47%;aspect-ratio:1.34;
+  background:#fffdf9;box-shadow:0 5px 10px #58341632,0 0 0 1px #6c381c12;
+  padding:1.7% 1.7% 4.5%;border-radius:2px
+}
+.ftm-museum .ftm-first-picture .ftm-swatch{height:100%;aspect-ratio:auto;border-radius:1px}
+.ftm-first-picture:first-child{transform:rotate(-11deg);left:1%;top:8%}
+.ftm-first-picture:nth-child(2){transform:rotate(10deg);right:1%;top:9%}
+.ftm-first-picture:last-child{transform:rotate(-2deg);top:-6%;left:26%}
+.ftm-first-picture:last-child:after{content:'';background:repeating-linear-gradient(45deg,#ac743120 0 4px,#e2b77152 4px 9px),#faeacaab;
+ position:absolute;top:-5%;left:30%;width:39%;height:14%;transform:rotate(-6deg)}
+.ftm-first-visit .ftm-empty h3{font-size:clamp(19px,3.3cqi,28px);margin:28px auto 6px;color:#543824;text-wrap:balance}
+.ftm-first-visit .ftm-empty p{max-width:31em;font-size:15px;color:#6a543e;line-height:1.8;margin:8px auto 16px;text-wrap:pretty}
+.ftm-first-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.ftm-museum .ftm-first-actions :is(.ftm-btn,.ftm-primary){font-size:15px;padding:10px 18px}
+.ftm-museum button.ftm-first-sample{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--rust);padding:6px}
+.ftm-museum dialog.ftm-timebox{width:min(680px,95vw);scrollbar-width:thin;padding:20px 24px 0;scroll-padding:12px 0 98px}
+.ftm-timebox .ftm-bar{margin:0 0 12px}
+.ftm-timebox .ftm-bar h3{font:700 21px/1.55 var(--font)}
+.ftm-recovery :is([hidden],.ftm-hint:empty,.ftm-alert:empty){display:none!important}
+.ftm-recovery fieldset{border:none;padding:0;min-width:0;margin:0 0 17px}
+.ftm-recovery legend,.ftm-recovery .ftm-restore-label{display:block;color:#514131;font-weight:600;margin:9px 0}
+.ftm-recovery .ftm-timeframe button{margin:0 6px 5px 0}
+.ftm-museum .ftm-timeframe button[aria-pressed=true]{color:#fff;background:var(--jade);border-color:var(--jade)}
+.ftm-timeframe input.ftm-field{width:170px;max-width:100%}
+.ftm-recall-picks{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ftm-recall-picks legend{grid-column:1/-1}
+.ftm-pick-source{display:flex;align-items:baseline;padding:11px 9px;border:1px solid #ddcdb6;background:#fffefa;border-radius:10px;cursor:pointer}
+.ftm-recovery .ftm-check{flex:none}
+.ftm-pick-source strong{font-weight:600}
+.ftm-pick-source small,.ftm-recall-why{display:block;line-height:1.5;font-size:13px;color:var(--muted);margin-top:4px}
+.ftm-museum .ftm-recovery .ftm-hint,.ftm-one-write .ftm-hint{margin:6px 0}
+.ftm-recovery .ftm-restore-foot{margin-top:12px;display:flex;gap:9px;align-items:center;justify-content:space-between;
+  border-top:1px solid #dbc8aa;background:var(--paper);position:sticky;bottom:0;padding:12px 0 16px;flex-wrap:wrap;z-index:1}
+.ftm-restore-foot .ftm-hint{flex:1 1 240px}
+.ftm-restore-foot strong{font-size:14px}
+.ftm-timebox :is(.ftm-recall-card,.ftm-pick-source):has(input:checked){background:#edf3eb;border-color:#769890}
+.ftm-museum .ftm-recall-art{display:block;width:100%;aspect-ratio:2.2;max-height:160px;overflow:hidden;border-radius:6px}
+.ftm-museum .ftm-recall-art .ftm-swatch{height:100%;aspect-ratio:auto}
+.ftm-recall-lead h4{font:700 19px/1.45 var(--font);margin:3px 0 7px;color:var(--jade)}
+.ftm-recall-lead small{color:var(--rust);letter-spacing:.06em}
+.ftm-batch-nav{display:flex;gap:10px;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ftm-recall-choose{display:flex;gap:8px;margin:14px 0}
+.ftm-recall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px auto 12px;align-items:stretch}
+.ftm-recall-card{border:1px solid #d2bea2;border-radius:10px;padding:13px 14px;overflow-wrap:anywhere;background:#fffef7}
+.ftm-recall-check,.ftm-bind-contact{display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--jade)}
+.ftm-recall-check{border-bottom:1px dashed #cdbd9d;padding-bottom:9px}
+.ftm-bind-contact{margin:12px 0;background:#f2e9d9;border-radius:9px;padding:11px}
+.ftm-recall-card h5{font:700 17px/1.5 var(--font);margin:9px 0 4px}
+.ftm-recall-card .ftm-recall-quote{font-size:14px;line-height:1.65;white-space:pre-wrap;margin-bottom:4px}
+.ftm-recall-quote strong{color:#875137;font-size:13px}
+.ftm-recall-body .ftm-recall-quote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ftm-recall-card:has(details[open]) .ftm-recall-body{display:none}
+.ftm-recall-lines summary{cursor:pointer;margin:7px 0;font-size:14px;color:var(--jade)}
+.ftm-recall-card button{margin:5px 0}
+.ftm-recall-img{display:block;margin:8px auto;width:100%;max-height:285px;object-fit:contain;border:5px solid white}
+@container ftm (max-width:635px){
+  .ftm-recall-grid,.ftm-recall-picks{grid-template-columns:1fr}
+  .ftm-recall-picks{gap:6px}
+  .ftm-pick-source{padding:8px 10px}
+  .ftm-pick-source small{display:inline;padding-left:7px}
+  .ftm-museum dialog.ftm-timebox{padding:15px 14px 0}
+  .ftm-museum .ftm-timeframe .ftm-btn{padding:7px 10px}
+  .ftm-museum .ftm-restore-foot{gap:6px;padding:10px 0}
+  .ftm-museum .ftm-restore-foot :is(.ftm-btn,.ftm-primary){padding:8px}
+  .ftm-museum .ftm-first-actions button{margin:5px;padding:9px 11px;font-size:14px}
+  .ftm-recovery .ftm-restore-foot .ftm-hint{flex-basis:100%;margin:0}
+}
+@container ftm (max-width:340px){
+  .ftm-museum .ftm-first-actions button{width:86%}
+  .ftm-museum .ftm-restore-foot strong{order:-1;width:100%}
+}

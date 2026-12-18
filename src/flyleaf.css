@@ -1,0 +1,89 @@
+/* 旧片段扉页：仅在扉页状态内展开，不影响其他手账页面。 */
+.ftm-museum.ftm-flyleaf-open > .ftm-layout {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:0;
+}
+.ftm-museum.ftm-flyleaf-open > .ftm-layout > .ftm-rail {display:none}
+.ftm-museum.ftm-flyleaf-open > .ftm-layout > .ftm-stage {min-width:0; width:100%}
+
+.ftm-museum.ftm-flyleaf-open .ftm-flyleaf {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+  min-width:0; margin:10px 0 24px; padding:24px 0;
+  color:var(--ink); color-scheme:light;
+  background:var(--paper); border:1px solid #cebda4; border-radius:10px;
+  box-shadow:0 2px #e3d6be,0 5px #fff8ed,0 6px #ccb598,0 12px 24px #5c452516;
+  overflow-wrap:anywhere;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-keepsake {
+  position:relative; display:grid; gap:12px; justify-self:center;
+  width:calc(100% - 40px); max-width:320px; min-width:0;
+  margin:0 20px; padding:11px 11px 18px;
+  color:var(--ink); background:#fffcf4; border:1px solid #d6c7b1; border-radius:2px;
+  box-shadow:0 3px 9px #60452d20; text-align:center; white-space:normal;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-keepsake > img {
+  display:block; width:100%; height:auto; max-height:280px;
+  aspect-ratio:4 / 3; object-fit:contain; object-position:center;
+  border:0; border-radius:1px; background:#f3eddf;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-keepsake > .ftm-swatch {
+  display:grid; place-items:center; width:100%; min-width:0;
+  aspect-ratio:4 / 3; border-radius:1px; background-color:#f3eddf;
+  background-size:contain; background-repeat:no-repeat; background-position:center;
+  font-size:clamp(32px,8cqw,64px); line-height:1.3;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-keepsake > small {
+  display:block; min-width:0; color:var(--muted);
+  font:13px/1.7 system-ui,'Microsoft YaHei',sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:.035em; overflow-wrap:anywhere;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-preface {
+  min-width:0; padding:26px 24px 4px;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-preface > small {
+  display:block; margin:0 0 12px; color:var(--rust);
+  font:13px/1.7 system-ui,'Microsoft YaHei',sans-serif; letter-spacing:.1em;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-preface > h3 {
+  margin:0 0 16px; color:var(--ink);
+  font:700 clamp(23px,2.6cqw,30px)/1.5 var(--ftm-pen,var(--font));
+  letter-spacing:.025em; text-wrap:balance; overflow-wrap:anywhere;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-preface > p {
+  max-width:34em; margin:0 0 24px; color:var(--muted);
+  font:17px/1.95 var(--ftm-pen,var(--font));
+  white-space:pre-wrap; text-wrap:pretty; overflow-wrap:anywhere;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-preface > .ftm-primary {
+  min-height:44px; min-width:0; max-width:100%; padding:9px 17px;
+  color:#fff7e5; background:var(--jade); border:1px solid transparent; border-radius:9px;
+  font:14px/1.65 system-ui,'Microsoft YaHei',sans-serif;
+  white-space:normal; overflow-wrap:anywhere; text-align:center;
+}
+.ftm-museum.ftm-flyleaf-open .ftm-keepsake:enabled:hover {border-color:#ad9776}
+.ftm-museum.ftm-flyleaf-open .ftm-preface > .ftm-primary:enabled:hover {background:#163434}
+.ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-keepsake:focus-visible,
+.ftm-museum.ftm-flyleaf-open .ftm-preface > .ftm-primary:focus-visible {
+  outline:2px solid var(--jade); outline-offset:4px;
+}
+
+@container ftm (min-width:621px) {
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf {
+    grid-template-columns:minmax(0,46fr) minmax(0,54fr); min-height:370px; padding:32px 0;
+    background:linear-gradient(95deg,#f3e7d1 0%,#f7efdd 45.9%,#e2d1b4 46%,#fffaf0 46.4%);
+  }
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-keepsake {
+    width:calc(100% - 64px); margin:8px 32px; transform:rotate(-1deg);
+  }
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-preface {
+    padding:12px clamp(26px,4cqw,52px);
+  }
+}
+@container ftm (max-width:420px) {
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf {padding:18px 0}
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-keepsake {
+    width:calc(100% - 32px); margin:0 16px; padding:9px 9px 14px;
+  }
+  .ftm-museum.ftm-flyleaf-open .ftm-flyleaf > .ftm-preface {padding:24px 18px 2px}
+  .ftm-museum.ftm-flyleaf-open .ftm-preface > h3 {font-size:23px; letter-spacing:0}
+  .ftm-museum.ftm-flyleaf-open .ftm-preface > p {font-size:16px; margin-bottom:20px}
+}

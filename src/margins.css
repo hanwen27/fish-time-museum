@@ -1,0 +1,71 @@
+.ftm-story > .ftm-copy + .ftm-margins {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  gap:10px 18px;
+  width:min(100%,34rem);
+  margin:18px 0 0 auto;
+  min-width:0;
+}
+.ftm-story .ftm-margins > aside.ftm-margin {
+  position:relative;
+  min-width:0;
+  padding:9px 4px 3px 12px;
+  color:#66513d;
+  overflow-wrap:anywhere;
+  transform:rotate(-.5deg);
+}
+.ftm-story .ftm-margins > aside.ftm-margin:nth-child(even) {transform:rotate(.6deg)}
+.ftm-story .ftm-margins > aside.ftm-margin::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:12px;
+  width:7px;
+  height:1px;
+  background:#a46d48;
+  transform:rotate(-18deg);
+}
+.ftm-story .ftm-margin .ftm-margin-title {
+  display:block;
+  margin:0 0 3px;
+  color:#855b3d;
+  font:500 13px/1.5 system-ui,'Microsoft YaHei',sans-serif;
+  letter-spacing:.08em;
+}
+.ftm-story .ftm-margin .ftm-margin-text {
+  margin:0;
+  color:#514334;
+  font:15px/1.75 'Noto Serif SC','Songti SC',SimSun,serif;
+  white-space:pre-wrap;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {
+  color:#684b39;
+  font-style:normal;
+}
+.ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::before {content:'“';color:#a06b49}
+.ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::after {content:'”';color:#a06b49}
+.ftm-museum[data-typeface=hand] .ftm-story .ftm-margins .ftm-margin-title,
+.ftm-museum[data-typeface=hand] .ftm-story .ftm-margins .ftm-margin-text {
+  font-family:var(--ftm-pen,'KaiTi','STKaiti','Kaiti SC','Noto Serif SC',serif);
+  font-style:normal;
+  font-weight:400;
+  font-synthesis:none;
+}
+.ftm-museum[data-typeface=hand] .ftm-story .ftm-margins .ftm-margin-text {font-size:17px;line-height:1.8;letter-spacing:.015em}
+.ftm-museum[data-typeface=hand] .ftm-gallery .ftm-story .ftm-margins > aside.ftm-margin,
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-margin {
+  color:#f0e6d2;
+}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-title {color:#e8c99d}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-text,
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {color:#fff5e5}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-margin::before {background:#e5bd8a}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::before,
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::after {color:#e8bd87}
+@container ftm (max-width:620px) {
+  .ftm-story > .ftm-copy + .ftm-margins {grid-template-columns:minmax(0,1fr);gap:7px;width:100%;margin-top:14px}
+  .ftm-story .ftm-margins > aside.ftm-margin {padding:7px 4px 2px 12px;transform:none}
+  .ftm-museum[data-typeface=hand] .ftm-story .ftm-margins .ftm-margin-text {font-size:16px}
+}

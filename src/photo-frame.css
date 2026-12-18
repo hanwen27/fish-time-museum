@@ -1,0 +1,77 @@
+/* Opt-in after a real image loads. Presets and failed images keep their old layout. */
+.ftm-museum .fm-art-root.ftm-photo-ready {
+  width:100%; min-width:0; height:auto; min-height:0; max-height:none;
+  aspect-ratio:auto; padding:18px 12px 10px; overflow:hidden;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-stage {
+  position:relative; inset:auto; display:flex; flex-direction:column; gap:12px;
+  width:100%; height:auto; min-width:0;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-polaroid {
+  position:relative; inset:auto; width:100%; padding:8px 8px 9px;
+  flex:none; transform:rotate(-1deg);
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .ftm-photo-window {
+  position:relative; inset:auto; display:block; flex:none;
+  width:100%; height:auto; min-height:0; max-height:none;
+  aspect-ratio:auto; overflow:visible; border-radius:2px;
+  background:#faf4e9; transform:none;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .ftm-photo-original {
+  position:relative; inset:auto; display:block; z-index:1;
+  width:100%; min-width:0; max-width:100%; height:auto;
+  max-height:520px; aspect-ratio:auto var(--ftm-photo-ratio);
+  object-fit:contain; object-position:center; border-radius:1px;
+  background:#faf4e9; margin:0; padding:0; border:0;
+}
+.ftm-museum .fm-art-root.ftm-photo-landscape .ftm-photo-original { max-height:360px }
+.ftm-museum .fm-art-root.ftm-photo-square .ftm-photo-original { max-height:440px }
+/* Hide only the loaded window's preset, not stamps or other stationery. */
+.ftm-museum .fm-art-root.ftm-photo-ready .ftm-photo-window > .fm-art-backdrop,
+.ftm-museum .fm-art-root.ftm-photo-ready .ftm-photo-window > .fm-art-illustration-kicker {
+  display:none;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-photo-title {
+  padding-top:9px; white-space:normal; overflow-wrap:anywhere; -webkit-line-clamp:2;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready :is(
+  .fm-art-photo-caption,.fm-art-illustration-legend,.fm-art-collage-note,.fm-art-collage-tag
+) {
+  position:relative; inset:auto; width:100%; height:auto; min-width:0;
+  transform:none; white-space:normal; overflow-wrap:anywhere;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-photo-caption {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
+  overflow:hidden; line-height:1.75;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-illustration-panel {
+  border:5px solid #fffdf6; box-shadow:0 3px 9px #654b3929;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-illustration-legend .fm-art-title {
+  -webkit-line-clamp:2;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-illustration-caption {
+  -webkit-line-clamp:3;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-collage-picture {
+  padding:6px; border:1px solid #e2d5be; background:#fffbed;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-collage-note {
+  padding:10px 12px; box-shadow:0 2px 6px #61442c20;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-collage-tag {
+  min-height:0; padding:8px 12px 8px 23px;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-collage-number {
+  position:relative; inset:auto; text-align:right;
+}
+.ftm-museum .fm-art-root.ftm-photo-ready .fm-art-footer {
+  position:relative; inset:auto; margin-top:12px; min-width:0;
+  flex-wrap:wrap; row-gap:3px; letter-spacing:.5px;
+}
+/* Reclaim the left page only while a successfully loaded original is present. */
+.ftm-museum .ftm-spread .ftm-picture:has(.ftm-photo-ready) { padding:26px 4% }
+@container (max-width:265px) {
+  .ftm-museum .fm-art-root.ftm-photo-ready { padding:16px 8px 8px }
+  .ftm-museum .fm-art-root.ftm-photo-ready .fm-art-polaroid { padding:6px 6px 8px }
+}

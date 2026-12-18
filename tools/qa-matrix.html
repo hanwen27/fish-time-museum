@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>时光馆 · 离线验收</title>
+<style>body{background:#e9e1d3;color:#204440;font:14px/1.6 system-ui}iframe{border:0;position:absolute;top:230px;left:0;transform:scale(.4);transform-origin:0 0}#cases{columns:2;max-width:680px}</style>
+<body><strong>虚构样例 · 浏览器验收</strong><div id="cases"></div><script>
+const jobs=[]
+for(const width of [320,390,540,740,890,1024,1280])for(const file of ['check','journal-check'])jobs.push({width,file})
+const area=document.querySelector('#cases')
+let frame,timer,pass=0
+function next(){
+  if(!jobs.length){document.title='馆内验收 '+pass+'/'+area.childElementCount;return}
+  const job=jobs.shift()
+  frame=document.createElement('iframe');frame.width=job.width;frame.height=870;frame.src=job.file+'.html'
+  document.body.appendChild(frame)
+  timer=setTimeout(()=>show('运行超时 · '+job.file+' · '+job.width),9000)
+}
+function show(message){
+  clearTimeout(timer)
+  const row=document.createElement('div')
+  row.textContent=message
+  if(message.includes('_PASS'))pass++;else row.style.color='#a03320'
+  area.appendChild(row)
+  frame.remove()
+  next()
+}
+window.addEventListener('message',event=>{
+  if(event.source===frame?.contentWindow&&typeof event.data==='string'&&/^(MUSEUM_UI|JOURNAL)_/.test(event.data))show(event.data)
+})
+next()
+</script>

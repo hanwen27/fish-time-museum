@@ -1,0 +1,81 @@
+.ftm-museum{color-scheme:light;container:ftm / inline-size;--ink:#49392c;--muted:#79624c;--rust:#8d4531;--jade:#244b4b;--paper:#fffaf0;--border:#c8b69b;--font:'Noto Serif SC','Songti SC',SimSun,serif;color:var(--ink);background:radial-gradient(#88501f14 .75px,transparent .9px) 0 0/6px 6px,#eee7d9;border-radius:18px;font:15px/1.65 system-ui,'Microsoft YaHei',sans-serif;padding:clamp(12px,2vw,30px);overflow-wrap:anywhere;isolation:isolate}
+.ftm-museum *{box-sizing:border-box}
+.ftm-museum :is(h2,h3,p,figure){margin:0}
+.ftm-museum :is(button,select,input){color:inherit;font:inherit}
+.ftm-museum button{cursor:pointer;background:none;border:0}
+.ftm-museum button:disabled{opacity:.42;cursor:default}
+.ftm-museum :focus-visible,.ftm-museum:focus-visible{outline:2px solid #bf7c38;outline-offset:2px}
+.ftm-header,.ftm-bar,.ftm-brand,.ftm-actions,.ftm-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ftm-header,.ftm-bar{justify-content:space-between}
+.ftm-header{border-bottom:1px solid var(--border);padding:0 0 16px;margin-bottom:22px}
+.ftm-museum .ftm-title{font:bold 25px/1.4 var(--font);letter-spacing:2px}
+.ftm-museum .ftm-seal{display:inline-block;flex-shrink:0;object-fit:cover;vertical-align:middle;border-radius:50%;width:44px;height:44px;background:#e1ebf4;border:2px solid #fffbef;box-shadow:0 0 0 1px #bda578}
+.ftm-museum .ftm-empty .ftm-seal{width:82px;height:82px}
+.ftm-badge,.ftm-meta,.ftm-year{font-size:13px;letter-spacing:1px;color:var(--rust)}
+.ftm-museum :is(.ftm-btn,.ftm-primary,.ftm-only){border:1px solid #ad9776aa;border-radius:9px;padding:7px 13px;font-size:14px}
+.ftm-museum .ftm-primary{background:var(--jade);color:#fff7e5;border-color:transparent}
+.ftm-museum :is(.ftm-btn,.ftm-only,.ftm-entry):enabled:hover{background-color:#af8e6c26}
+.ftm-museum .ftm-primary:hover{background:#163434}
+.ftm-layout{display:grid;grid-template-columns:clamp(171px,18%,218px) minmax(0,1fr);gap:24px}
+.ftm-rail{border-right:1px solid #bba88978;padding-right:17px;min-width:0}
+.ftm-museum .ftm-index{font:700 18px/1.5 var(--font);margin-bottom:14px}
+.ftm-museum .ftm-field{width:100%;border:1px solid var(--border);background:#fffcf4cc;border-radius:8px;padding:9px 10px;font-size:14px;min-width:0;margin-bottom:9px}
+.ftm-only{width:100%}
+.ftm-list{overflow:auto;max-height:430px;scrollbar-width:thin}
+.ftm-year{margin:16px 0 6px 8px;font-family:Georgia,serif}
+.ftm-museum .ftm-entry{width:100%;border-radius:8px;padding:10px;text-align:left;line-height:1.6;font-size:14px}
+.ftm-entry span{display:block;font-weight:550}
+.ftm-entry small{font-size:12px}
+.ftm-museum button:is(.ftm-entry,.ftm-only)[aria-pressed=true]{color:#fff8e9;background:var(--rust)}
+.ftm-spread{position:relative;display:grid;grid-template-columns:46% 54%;min-height:433px;margin:10px 4px 32px;border-radius:7px 19px 19px 7px;background:linear-gradient(90deg,#fffaf1 41%,#ede6d8 45.8%,#d3c9b5 46%,#f6efe0 46.6%,#fffcf4 51%);box-shadow:0 3px #dbceb5,0 6px #fff6de,0 9px #baa582,0 13px 0 3px #904f39,0 21px 24px #61371122}
+.ftm-ribbon{position:absolute;right:24px;top:-4px;background:#a34732;color:#fff5d7;padding:11px 9px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);font:16px Georgia}
+.ftm-spread .ftm-picture{align-self:center;padding:36px 7%;min-width:0}
+.ftm-museum .ftm-artbutton{display:block;cursor:zoom-in;width:100%;padding:0;transition:transform .2s}
+.ftm-artbutton:hover{transform:translateY(-3px)}
+.ftm-museum .ftm-asset{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#faf4e9;z-index:1}
+.ftm-museum .fm-art-root{min-width:0}
+.ftm-serial{text-align:center;margin-top:25px;letter-spacing:2px;font:14px Georgia,'Microsoft YaHei',sans-serif;color:#845736}
+.ftm-spread .ftm-story{padding:42px 7% 25px;min-width:0;align-self:center}
+.ftm-story .ftm-heading{font:700 clamp(22px,2.6cqw,30px)/1.5 var(--font);margin:10px 0 17px}
+.ftm-meta{display:block;padding-right:34px}
+.ftm-spread .ftm-line{font-size:16px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#dcd1bb85 31px 32px);margin:0 0 8px;white-space:pre-wrap}
+.ftm-sign{text-align:right;font:italic 18px/1.7 var(--font);margin-top:12px}
+.ftm-provenance,.ftm-status,.ftm-muted{color:var(--muted);font-size:13px}
+.ftm-provenance{display:block;margin-top:12px}
+.ftm-tools{justify-content:center}
+.ftm-status{margin-top:23px;text-align:center}
+.ftm-alert{color:#943428}
+.ftm-museum .ftm-empty{padding:65px 8%;text-align:center;background:#fffaf0b8;border:1px dashed var(--border);border-radius:18px}
+.ftm-empty h3{font:700 23px/1.6 var(--font);margin-top:20px}
+.ftm-empty p{margin:16px auto 20px;max-width:400px}
+.ftm-empty button{margin:6px}
+.ftm-museum dialog{margin:auto;border:none;max-height:91vh;overflow:auto;box-shadow:0 24px 100px #1f141240;border-radius:19px;color:var(--ink);font:inherit}
+.ftm-museum dialog::backdrop{background:#102026bb}
+.ftm-museum .ftm-gallery{background:radial-gradient(ellipse at 29% 46%,#234851,#10262f 72%);color:#fff5df;border:1px solid #b29b73;width:min(1000px,95vw);padding:clamp(15px,3vw,40px)}
+.ftm-gallery :is(.ftm-bar,.ftm-meta,.ftm-serial,.ftm-provenance){color:#e5c79b}
+.ftm-exhibit{display:grid;grid-template-columns:46% 1fr;gap:5%;align-items:center;padding:32px 0;border-top:1px solid #e4c89f40;margin-top:16px}
+.ftm-gallery .ftm-line{margin:8px 0;color:#dae2df;line-height:1.95;white-space:pre-wrap}
+.ftm-frame{padding:12px;background:#fffaf2;box-shadow:0 0 0 3px #5f4737,0 0 0 6px #c7a978,0 0 0 9px #654e33,0 14px 32px #0005;margin:10px 10px 25px;color:var(--ink)}
+.ftm-museum .ftm-dialog{background:#fffaf0;padding:22px;width:min(480px,95vw)}
+.ftm-dialog .ftm-bar{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px}
+.ftm-dialog .ftm-option{display:block;margin:12px 0 6px;font-weight:550}
+.ftm-dialog input.ftm-check{accent-color:var(--jade);margin:0 8px 0 0;width:17px;height:17px;vertical-align:middle}
+.ftm-dialog .ftm-field{margin:4px 0;font-weight:400}
+.ftm-dialog .ftm-hint{color:#735c4b;font-size:14px;line-height:1.6}
+.ftm-dialog .ftm-actions{margin-top:18px}
+.ftm-pet,.ftm-user{padding:10px 14px;border-radius:12px;margin-bottom:13px;white-space:pre-wrap}
+.ftm-user{background:#dceae2;margin-left:12%}
+.ftm-original{max-width:100%;max-height:56vh;display:block;margin:12px auto;object-fit:contain}
+.ftm-pet{background:#eee5d4;margin-right:12%}
+@container ftm (max-width:890px){
+.ftm-layout{display:block}.ftm-rail{border:0;padding:0;display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;align-items:start}
+.ftm-index{display:none}.ftm-list{grid-column:1/-1;display:flex;margin-bottom:12px;gap:4px;max-height:none}
+.ftm-list .ftm-year{display:none}.ftm-museum .ftm-entry{width:auto;flex:none;max-width:220px}
+.ftm-entry span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+@container ftm (max-width:620px){
+.ftm-rail{grid-template-columns:1fr 1fr}.ftm-only{grid-column:1/-1}.ftm-spread{display:block;background:var(--paper)}
+.ftm-spread .ftm-picture{margin:auto;max-width:385px;padding:45px 19px 12px}
+.ftm-museum .ftm-spread .ftm-story{padding:12px 20px 23px}.ftm-tools{gap:4px}
+.ftm-museum .ftm-tools button{padding:6px}.ftm-actions{gap:5px}.ftm-museum .ftm-actions button{padding:6px 9px}}
+@media(max-width:740px){.ftm-exhibit{display:block}.ftm-exhibit .ftm-picture{max-width:385px;margin:0 auto 30px}}
+@media(prefers-reduced-motion:reduce){.ftm-museum .ftm-artbutton{transition:none;transform:none}}

@@ -1,0 +1,64 @@
+{
+  "name": "cortico-world-fish-time-museum",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "author": "zaocan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanwen27/fish-time-museum.git"
+  },
+  "description": "把桌宠的日常互动、QQ 私聊、画夹原画与多世界点滴，装订成一本温暖的私人暖纸手账。",
+  "keywords": [
+    "cortico-world",
+    "coopanion",
+    "album",
+    "diary",
+    "qq"
+  ],
+  "main": "./src/index.mjs",
+  "exports": "./src/index.mjs",
+  "files": [
+    "src/*.mjs",
+    "dist",
+    "README.md",
+    "docs/世界接入.md",
+    "examples/museum-exports/garden.json",
+    "tools/check-storybook.mjs",
+    "assets/icon.png",
+    "assets/screenshot-1.png",
+    "assets/screenshot-2.png",
+    "assets/screenshot-3.png",
+    "assets/OFL-FTM-Ink.txt"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "prepack": "npm run build",
+    "pretest": "npm run build"
+  },
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "鱼鱼时光馆",
+    "icon": "assets/icon.png",
+    "screenshots": [
+      "assets/screenshot-1.png",
+      "assets/screenshot-2.png",
+      "assets/screenshot-3.png"
+    ],
+    "webUiClient": "dist/webui.js",
+    "webUiStyle": "dist/webui.css",
+    "locales": {
+      "zh": {
+        "displayName": "鱼鱼时光馆",
+        "description": "把桌宠的日常互动、QQ 私聊、画夹原画与多世界点滴，装订成一本温暖的私人暖纸手账。开启日记后，桌宠会自己挑选瞬间、写下心里话或留白，绝不编造未发生的事。内置手写墨水字体与 25 张离线插画。"
+      },
+      "en": {
+        "displayName": "Fish Time Museum",
+        "description": "Bind desktop moments, QQ chats, Studio illustrations, and cross-world memories into a warm paper journal. With diary mode enabled, your companion picks moments, writes in her own voice, or leaves quiet margins without fabricating events. Includes bundled handwriting font and 25 offline illustrations."
+      }
+    }
+  }
+}
