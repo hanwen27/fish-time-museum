@@ -126,4 +126,13 @@ npm run build
 npm pack --dry-run
 ```
 
-`npm test` 会先运行构建，生成离线样册供测试使用。`npm pack --dry-run` 用于查看 npm 包收录清单。此包尚未发布。准备好后由维护者检查版本号和 npm 包名，再决定是否公开发布。
+`npm test` 会先运行构建，生成离线样册供测试使用。`npm pack --dry-run` 用于查看 npm 包收录清单。
+
+## 字体、插画与图标资产来源及用途说明
+
+为保证扩展在离线与沙盒环境下完整呈现暖纸手账质感，本包内置的所有媒体与字体资产均已明确来源与用途：
+
+- **扩展封面与图标 (`assets/icon.png`)**：结合「鱼鱼时光馆」主题与 Q 版鲸鱼娘形象专为本项目绘制的原创封面图标，仅用于 Coopanion 扩展列表与市场详情页展示。
+- **手写字体 (`assets/ftm-ink.woff2` & `assets/OFL-FTM-Ink.txt`)**：提取自开源手写体 *Yozai Medium v0.868* 常用汉字子集，遵循 SIL Open Font License 1.1（完整协议随包附带），仅用于手账正文、批注与签名排版。
+- **离线手账插画拼图与样图 (`assets/whale-scenes.jpg`、`assets/whale-stickers.jpg`、`assets/painting.png`)**：本项目自带的离线手账配图与贴纸图集，经 `tools/build.mjs` 编译内联至 `dist/webui.css`，用于在无外部生图/未配图场景下展示本地手账插画。
+- **市场预览截图 (`assets/screenshot-1.png` ~ `screenshot-3.png`)**：本项目离线体验页的真实 UI 界面截图，仅用于插件市场介绍展示（不含任何真实用户聊天或账号数据）。
