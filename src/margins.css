@@ -9,10 +9,16 @@
 .ftm-story .ftm-margins > aside.ftm-margin {
   position:relative;
   min-width:0;
-  padding:9px 4px 3px 12px;
+  padding:10px 12px 9px 14px;
   color:#66513d;
   overflow-wrap:anywhere;
   transform:rotate(-.5deg);
+}
+.ftm-story .ftm-margins > aside.ftm-thought {
+  background:#fdf3dc;
+  border:1px solid #e6d1ab;
+  border-left:3px solid #944430;
+  border-radius:4px 10px 10px 4px;
 }
 .ftm-story .ftm-margins > aside.ftm-margin:nth-child(even) {transform:rotate(.6deg)}
 .ftm-story .ftm-margins > aside.ftm-margin::before {

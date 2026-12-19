@@ -36,3 +36,15 @@ test('fishdailyRows keeps newest 366 dates even when ascending archive exceeds 3
   assert.ok(rows.some((r) => r.key.endsWith(':ev_379')));
   assert.ok(!rows.some((r) => r.key.endsWith(':ev_0')));
 });
+
+test('0.2.0 expressive journal marks and left sticker note are compiled safely with zero innerHTML', () => {
+  const js = readFileSync(new URL('../dist/webui.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../dist/webui.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(js, /innerHTML|outerHTML|document\.write/);
+  assert.match(js, /appendInkMarks/);
+  assert.match(js, /left-note/);
+  assert.match(css, /\.ftm-hl\b/);
+  assert.match(css, /\.ftm-wavy\b/);
+  assert.match(css, /\.ftm-del\b/);
+  assert.match(css, /\.ftm-left-note\b/);
+});

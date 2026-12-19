@@ -29,16 +29,28 @@
 .ftm-museum button:is(.ftm-entry,.ftm-only)[aria-pressed=true]{color:#fff8e9;background:var(--rust)}
 .ftm-spread{position:relative;display:grid;grid-template-columns:46% 54%;min-height:433px;margin:10px 4px 32px;border-radius:7px 19px 19px 7px;background:linear-gradient(90deg,#fffaf1 41%,#ede6d8 45.8%,#d3c9b5 46%,#f6efe0 46.6%,#fffcf4 51%);box-shadow:0 3px #dbceb5,0 6px #fff6de,0 9px #baa582,0 13px 0 3px #904f39,0 21px 24px #61371122}
 .ftm-ribbon{position:absolute;right:24px;top:-4px;background:#a34732;color:#fff5d7;padding:11px 9px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);font:16px Georgia}
-.ftm-spread .ftm-picture{align-self:center;padding:36px 7%;min-width:0}
+.ftm-spread .ftm-picture{align-self:start;padding:26px 6% 22px;min-width:0}
+.ftm-left-note{margin:14px auto 0;max-width:340px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px dashed #d6c5a8;background:#fffdf6}
+.ftm-left-sticker{position:relative;width:62px;height:62px;flex:none;border-radius:10px;background:#fffaf0;overflow:hidden}
+.ftm-left-sticker .ftm-tile-sticker{width:100%;height:100%;mix-blend-mode:multiply}
+.ftm-left-note-meta{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.ftm-left-slip{display:flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.ftm-left-slip-role{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#e3efec;color:#244b4b}
+.ftm-left-slip-role.pet{background:#f7e6d6;color:#8d4531}
+.ftm-left-slip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftm-left-slip-empty{font-size:12.5px;color:var(--muted)}
 .ftm-museum .ftm-artbutton{display:block;cursor:zoom-in;width:100%;padding:0;transition:transform .2s}
 .ftm-artbutton:hover{transform:translateY(-3px)}
 .ftm-museum .ftm-asset{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#faf4e9;z-index:1}
 .ftm-museum .fm-art-root{min-width:0}
 .ftm-serial{text-align:center;margin-top:25px;letter-spacing:2px;font:14px Georgia,'Microsoft YaHei',sans-serif;color:#845736}
-.ftm-spread .ftm-story{padding:42px 7% 25px;min-width:0;align-self:center}
+.ftm-spread .ftm-story{padding:32px 7% 25px;min-width:0;align-self:start}
 .ftm-story .ftm-heading{font:700 clamp(22px,2.6cqw,30px)/1.5 var(--font);margin:10px 0 17px}
 .ftm-meta{display:block;padding-right:34px}
 .ftm-spread .ftm-line{font-size:16px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#dcd1bb85 31px 32px);margin:0 0 8px;white-space:pre-wrap}
+.ftm-hl{background:linear-gradient(180deg,transparent 50%,rgba(255,214,130,.6) 50%,rgba(255,214,130,.6) 92%,transparent 92%);padding:0 3px;font-weight:700;color:#3f281a}
+.ftm-wavy{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#c75b42;text-underline-offset:4px;text-decoration-thickness:1.4px;color:#7d3626}
+.ftm-del{text-decoration:line-through;text-decoration-color:#9e7f64;color:#8c745e;margin-right:3px}
 .ftm-sign{text-align:right;font:italic 18px/1.7 var(--font);margin-top:12px}
 .ftm-provenance,.ftm-status,.ftm-muted{color:var(--muted);font-size:13px}
 .ftm-provenance{display:block;margin-top:12px}

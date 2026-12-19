@@ -920,6 +920,20 @@ async function mount(ctx) {
     if(text!=='')node.textContent=text
     return node
   }
+  const appendInkMarks=(parent,raw)=>{
+    const s=String(raw??'')
+    const re=new RegExp('\\*\\*([^*]+)\\*\\*|__([^_]+)__|~~([^~]+)~~','g')
+    let last=0,m
+    while((m=re.exec(s))!==null){
+      if(m.index>last)parent.append(document.createTextNode(s.slice(last,m.index)))
+      if(m[1])parent.append(el('span','hl',m[1]))
+      else if(m[2])parent.append(el('span','wavy',m[2]))
+      else if(m[3])parent.append(el('span','del',m[3]))
+      last=re.lastIndex
+    }
+    if(last<s.length)parent.append(document.createTextNode(s.slice(last)))
+    return parent
+  }
   const add=(node,...children)=>{node.append(...children.filter(Boolean));return node}
   const button=(text,action,cls='btn')=>{
     const b=el('button',cls,text);b.type='button'
@@ -1294,7 +1308,9 @@ async function mount(ctx) {
       const independent=(p.voiceProvider||p.writingProvider)==='independent'
       const name=kind==='quote'?'那时她说':independent?'心里话 · 独立模型代笔':'心里话'
       mark.setAttribute('aria-label',day+name)
-      margin.append(add(mark,el('small','margin-title',day+name),el('p','margin-text',text)))
+      const marginBody=el('p','margin-text')
+      appendInkMarks(marginBody,text)
+      margin.append(add(mark,el('small','margin-title',day+name),marginBody))
     }
     return margin
   }
@@ -1319,8 +1335,11 @@ async function mount(ctx) {
     // including the user's own lines, remains untouched in the source viewer.
     const lines=quote?p.paragraphs.filter(t=>t!==p.petName+'：'+quote&&
       !(t===quote&&p.messages.some(event)&&!p.messages.some(m=>m.role==='user'&&m.text===quote))):p.paragraphs
-    body.append(...lines.map(t=>el('p','line',p.source==='local'?
-      t.replace(/^\[互动：([^\s\]]+) ×(\d+)\]$/u,'桌面互动 · $1 $2 次'):t)))
+    body.append(...lines.map(t=>{
+      const node=el('p','line')
+      appendInkMarks(node,p.source==='local'?t.replace(/^\[互动：([^\s\]]+) ×(\d+)\]$/u,'桌面互动 · $1 $2 次'):t)
+      return node
+    }))
     const sign=p.source==='local'?null:el('div','sign','—— '+p.petName)
     const linked=p.entries?.length?'跨 '+p.entries.length+' 天合写':p.foldedInto?'已合写成日记':''
     add(a,body,marginBlock(p,notes),sign,el('small','provenance',[source,linked,p.recovered&&!recalled?'从旧记录找回':'',p.note].filter(Boolean).join(' · ')))
@@ -1372,7 +1391,27 @@ async function mount(ctx) {
       frame.prepend(photo)
     }else describe(presetLabel)
     wrapper.append(piece)
-    return add(el('figure','picture'),wrapper,serial)
+    if(hall)return add(el('figure','picture'),wrapper,serial)
+    const stickerId=presetById(p.sticker)?.kind==='sticker'?p.sticker:(p.category==='friction'?'pout':p.category==='fun'?'laugh':p.category==='heart'?'tea':'bashful')
+    const st=presetById(stickerId)||presetById('bashful')
+    let leftNote=null
+    if(st){
+      const tile=el('span','tile ftm-tile-sticker')
+      tile.style.backgroundPosition=(st.slot%4*(100/3))+'% '+(Math.floor(st.slot/4)*(100/3))+'%'
+      tile.setAttribute('aria-hidden','true')
+      const badge=add(el('div','left-sticker'),tile)
+      const info=el('div','left-note-meta')
+      const slips=(p.messages||[]).filter(m=>m&&typeof m.text==='string'&&m.text.trim()&&!/^\[互动/.test(m.text)).slice(0,2)
+      if(slips.length){
+        for(const m of slips){
+          const row=el('div','left-slip')
+          row.append(el('span','left-slip-role'+(m.role==='pet'?' pet':''),m.role==='pet'?p.petName:'你'),el('span','left-slip-text',m.text.trim().slice(0,36)+(m.text.trim().length>36?'…':'')))
+          info.append(row)
+        }
+      }else info.append(el('div','left-slip-empty',p.caption||st.label))
+      leftNote=add(el('div','left-note'),badge,info)
+    }
+    return add(el('figure','picture'),wrapper,serial,leftNote)
   }
   function paint(){
     const p=active
