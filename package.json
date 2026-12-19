@@ -1,6 +1,6 @@
 {
   "name": "cortico-world-fish-time-museum",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "private": false,
   "author": "zaocan",
@@ -50,6 +50,10 @@
     ],
     "webUiClient": "dist/webui.js",
     "webUiStyle": "dist/webui.css",
+    "tags": [
+      "memory",
+      "companion"
+    ],
     "locales": {
       "zh": {
         "displayName": "鱼鱼时光馆",
