@@ -46,6 +46,12 @@
   text-wrap:pretty;
   overflow-wrap:anywhere;
 }
+.ftm-story .ftm-margins > aside.ftm-quote {
+  background:#f2f7f4;
+  border:1px solid #cfe0d7;
+  border-left:3px solid #244b4b;
+  border-radius:4px 10px 10px 4px;
+}
 .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {
   color:#684b39;
   font-style:normal;
@@ -66,7 +72,13 @@
 }
 .ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-title {color:#e8c99d}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-text,
-.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {color:#fff5e5}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote {
+  background:#f2f7f4;
+  border:1px solid #cfe0d7;
+  border-left:3px solid #244b4b;
+  border-radius:4px 10px 10px 4px;
+}
+.ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {color:#fff5e5}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-margin::before {background:#e5bd8a}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::before,
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::after {color:#e8bd87}

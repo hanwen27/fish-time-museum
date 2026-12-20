@@ -16,13 +16,15 @@
 .ftm-museum .ftm-primary{background:var(--jade);color:#fff7e5;border-color:transparent}
 .ftm-museum :is(.ftm-btn,.ftm-only,.ftm-entry):enabled:hover{background-color:#af8e6c26}
 .ftm-museum .ftm-primary:hover{background:#163434}
-.ftm-layout{display:grid;grid-template-columns:clamp(171px,18%,218px) minmax(0,1fr);gap:24px}
-.ftm-rail{border-right:1px solid #bba88978;padding-right:17px;min-width:0}
-.ftm-museum .ftm-index{font:700 18px/1.5 var(--font);margin-bottom:14px}
-.ftm-museum .ftm-field{width:100%;border:1px solid var(--border);background:#fffcf4cc;border-radius:8px;padding:9px 10px;font-size:14px;min-width:0;margin-bottom:9px}
-.ftm-only{width:100%}
-.ftm-list{overflow:auto;max-height:430px;scrollbar-width:thin}
-.ftm-year{margin:16px 0 6px 8px;font-family:Georgia,serif}
+.ftm-layout{display:block}
+.ftm-rail{border:1px solid var(--border);border-radius:14px;background:#fffcf4;padding:14px 16px;margin-bottom:18px;box-shadow:0 8px 20px rgba(70,53,41,.08);min-width:0}
+.ftm-rail[hidden]{display:none}
+.ftm-museum .ftm-index{font:700 16px/1.5 var(--font);margin-bottom:10px}
+.ftm-find{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ftm-museum .ftm-field{flex:1 1 160px;border:1px solid var(--border);background:#fffaf0;border-radius:8px;padding:7px 10px;font-size:13.5px;min-width:0;margin-bottom:0}
+.ftm-only{width:auto;flex:none}
+.ftm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;overflow:auto;max-height:260px;scrollbar-width:thin}
+.ftm-year{grid-column:1/-1;margin:8px 0 2px 4px;font-family:Georgia,serif}
 .ftm-museum .ftm-entry{width:100%;border-radius:8px;padding:10px;text-align:left;line-height:1.6;font-size:14px}
 .ftm-entry span{display:block;font-weight:550}
 .ftm-entry small{font-size:12px}
@@ -31,8 +33,7 @@
 .ftm-ribbon{position:absolute;right:24px;top:-4px;background:#a34732;color:#fff5d7;padding:11px 9px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);font:16px Georgia}
 .ftm-spread .ftm-picture{align-self:start;padding:26px 6% 22px;min-width:0}
 .ftm-left-note{margin:14px auto 0;max-width:340px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px dashed #d6c5a8;background:#fffdf6}
-.ftm-left-sticker{position:relative;width:62px;height:62px;flex:none;border-radius:10px;background:#fffaf0;overflow:hidden}
-.ftm-left-sticker .ftm-tile-sticker{width:100%;height:100%;mix-blend-mode:multiply}
+.ftm-left-sticker{position:relative;width:72px;height:72px;flex:none;border-radius:10px;background:#fffaf0;overflow:hidden;container-type:size}
 .ftm-left-note-meta{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .ftm-left-slip{display:flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.45;color:var(--ink)}
 .ftm-left-slip-role{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#e3efec;color:#244b4b}
@@ -841,6 +842,12 @@
   text-wrap:pretty;
   overflow-wrap:anywhere;
 }
+.ftm-story .ftm-margins > aside.ftm-quote {
+  background:#f2f7f4;
+  border:1px solid #cfe0d7;
+  border-left:3px solid #244b4b;
+  border-radius:4px 10px 10px 4px;
+}
 .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {
   color:#684b39;
   font-style:normal;
@@ -861,7 +868,13 @@
 }
 .ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-title {color:#e8c99d}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margin .ftm-margin-text,
-.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {color:#fff5e5}
+.ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote {
+  background:#f2f7f4;
+  border:1px solid #cfe0d7;
+  border-left:3px solid #244b4b;
+  border-radius:4px 10px 10px 4px;
+}
+.ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text {color:#fff5e5}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-margin::before {background:#e5bd8a}
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::before,
 .ftm-museum .ftm-gallery .ftm-story .ftm-margins > aside.ftm-quote .ftm-margin-text::after {color:#e8bd87}

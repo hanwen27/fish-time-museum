@@ -1036,8 +1036,9 @@ async function mount(ctx) {
   }
   function syncFilters(){
     const count=[search.value.trim(),month.value,channel.value,favorite].filter(Boolean).length
-    filterKey.textContent=(openFilters?'收起':'筛选')+(count?' · '+count:'')
+    filterKey.textContent=(openFilters?'收起旧账 ▴':'🔍 翻旧账 ▾')+(count?' · '+count:'')
     filterKey.setAttribute('aria-expanded',String(openFilters))
+    rail.hidden=!openFilters
     find.classList.toggle('ftm-expanded',openFilters)
   }
   function display(){
@@ -1156,7 +1157,7 @@ async function mount(ctx) {
       const day=month.value&&p.date.startsWith(month.value)?p.date:diaryDay(p)
       const key=day.slice(0,7)
       if(group!==key){group=key;list.append(el('div','year',key.replace('-',' / ')))}
-      const b=button('',()=>choose(p.id),'entry')
+      const b=button('',()=>{openFilters=false;syncFilters();choose(p.id)},'entry')
       b.dataset.page=p.id
       add(b,el('small','',day.slice(5).replace('-','.')+'　'+(topic(p)===p.title?sourceName(p.channel):topic(p))+(p.favorite?' ♥':'')),el('span','',p.title))
       list.append(b)
@@ -1356,11 +1357,15 @@ async function mount(ctx) {
     // If the right page already preserves this reply in full, the opposing
     // keepsake shows the prompt or picture, not a second copy of the reply.
     if(!isMaterial&&['chat','letter','ticket'].includes(view.format)){
-      const notes=marginNotes(p.shortEntry?{...p,innerVoice:'',innerVoices:[]}:p)
-      const quotes=new Set(notes.filter(n=>n.kind==='quote').map(n=>n.text))
-      if(quotes.size){
-        const context=view.messages.filter(m=>m.role!=='pet'||!quotes.has(m.text?.trim()))
-        if(context.length!==view.messages.length)view={...view,messages:context,format:context.length?view.format:'illustration'}
+      if(!hall&&!usingImage){
+        view={...view,format:'illustration'}
+      }else{
+        const notes=marginNotes(p.shortEntry?{...p,innerVoice:'',innerVoices:[]}:p)
+        const quotes=new Set(notes.filter(n=>n.kind==='quote').map(n=>n.text))
+        if(quotes.size){
+          const context=view.messages.filter(m=>m.role!=='pet'||!quotes.has(m.text?.trim()))
+          if(context.length!==view.messages.length)view={...view,messages:context,format:context.length?view.format:'illustration'}
+        }
       }
     }
     const piece=renderMemento(view)
@@ -1399,7 +1404,7 @@ async function mount(ctx) {
       const tile=el('span','tile ftm-tile-sticker')
       tile.style.backgroundPosition=(st.slot%4*(100/3))+'% '+(Math.floor(st.slot/4)*(100/3))+'%'
       tile.setAttribute('aria-hidden','true')
-      const badge=add(el('div','left-sticker'),tile)
+      const badge=add(el('div','left-sticker ftm-swatch'),tile)
       const info=el('div','left-note-meta')
       const slips=(p.messages||[]).filter(m=>m&&typeof m.text==='string'&&m.text.trim()&&!/^\[互动/.test(m.text)).slice(0,2)
       if(slips.length){
